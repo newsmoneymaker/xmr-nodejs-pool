@@ -1,0 +1,17 @@
+[Unit]
+Description=Monero pool: payment processor (sendmany from the pool wallet; emergency brake: deployment/pause-payments.sh)
+After=xmr-pool-redis.service xmr-node.service xmr-wallet-rpc.service
+Requires=xmr-pool-redis.service
+[Service]
+Type=simple
+User=xmrpool
+WorkingDirectory=/opt/xmr-nodejs-pool
+ExecStart=/usr/bin/node /opt/xmr-nodejs-pool/init.js -module=payments
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
